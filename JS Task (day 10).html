@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="vie(wport" content="width=device-width, initial-scale=1.0">
+    <title>JS Day10(16.12))</title>
+</head>
+<body>
+    <h1>Task 1</h1>
+    <h2>Create an array of employees with name, age, and position.  </h2>
+    <script>
+  var employees = [
+    { name: "Kavi", age: 32, position: "Manager" },
+    { name: "priya", age: 30, position: "Designer" },
+    { name: "ajith", age: 28, position: "Developer" },
+    { name: "Ramya", age: 38, position: "HR" }
+  ];
+
+  console.log(employees);
+</script><hr>
+
+<h1>Task 2</h1>
+<h2>Fetch and display a list of products from an API</h2>
+ <div id="productList"></div>
+
+  <script>
+    // API URL
+    const apiUrl = "https://fakestoreapi.com/products";
+
+    // Fetch data from API
+    fetch(apiUrl)
+      .then(response => response.json())
+      .then(products => {
+        const productList = document.getElementById("productList");
+
+        products.forEach(product => {
+          const div = document.createElement("div");
+          div.className = "product";
+
+          div.innerHTML = `
+            <h3>${product.title}</h3>
+            <p>Price: $${product.price}</p>
+            <p>${product.description}</p>
+          `;
+
+          productList.appendChild(div);
+        });
+      })
+      .catch(error => {
+        console.error("Error fetching products:", error);
+      });
+  </script><hr>
+
+  <h1>Task 3</h1>
+  <h2>Sort an array of objects by age in ascending order</h2>
+  <script>
+  const employeeS = [
+    { name: "priya", age: 34, position: "Manager" },
+    { name: "Rithi", age: 26, position: "Designer" },
+    { name: "Sandhiya", age: 29, position: "Developer" },
+    { name: "Ammu", age: 31, position: "HR" }
+  ];
+
+  // Sort by age (ascending)
+  employeeS.sort((a, b) => a.age - b.age);
+
+  console.log(employeeS);
+</script><hr>
+
+<h1>Task 4</h1>
+<h2>Filter an array to show only students with grade 'A</h2>
+<script>
+  const students = [
+    { name: "Sathya", grade: "A" },
+    { name: "Gokul", grade: "B" },
+    { name: "Paru", grade: "A" },
+    { name: "kirthi", grade: "C" }
+  ];
+
+  // Filter students with grade 'A'
+  const gradeAStudents = students.filter(student => student.grade === "A");
+
+  console.log(gradeAStudents);
+</script><hr>
+
+<h1>Task 5</h1>
+<h2>Find a specific product in an array by name</h2>
+<script>
+  const products = [
+    { name: "Laptop", price: 800 },
+    { name: "Mobile", price: 500 },
+    { name: "Headphones", price: 150 },
+    { name: "Tablet", price: 300 }
+  ];
+
+  // Find product by name
+  const productFound = products.find(product => product.name === "Mobile");
+
+  console.log(productFound);
+</script><hr>
+
+<h1>Task 6</h1>
+<h2>Convert an array of objects to only an array of names</h2>
+<script>
+  const users = [
+    { name: "Ragu", age: 25 },
+    { name: "Kani", age: 23},
+    { name: "virat", age: 21 },
+    { name: "Malathi", age: 22 }
+  ];
+
+  // Convert to array of names
+  const names = users.map(user => user.name);
+
+  console.log(names);
+</script><hr>
+
+<h1>Task 7</h1>
+<h2>Modify an object inside an array and update its value</h2>
+<script>
+  const eMployees = [
+    { id: 1, name: "Suresh", position: "Developer" },
+    { id: 2, name: "Kavya", position: "Designer" },
+    { id: 3, name: "Shiva", position: "Tester" }
+  ];
+
+  // Find the employee and update value
+  eMployees.forEach(eMployee => {
+    if (eMployee.id === 2) {
+      eMployee.position = "Senior Designer";
+    }
+  });
+
+  document.write(eMployees);
+
+   const eMployee = eMployees.find(emp => emp.id === 2);
+  if (eMployee) {
+    eMployee.position = "Senior Designer";
+  }
+
+  console.log(eMployees);
+</script><hr>
+
+<h1>Task 8</h1>
+<h2>Count how many objects meet a specific condition</h2>
+<script>
+  const Students = [
+    { name: "Suthar", grade: "A" },
+    { name: "Abi", grade: "B" },
+    { name: "Mani", grade: "A" },
+    { name: "Devi", grade: "C" }
+  ];
+
+  // Count students with grade 'A'
+  const Count = students.filter(student => student.grade === "A").length;
+
+  console.log("Number of A grade students:", Count);
+
+   const count = students.reduce((total, student) => {
+    return student.grade === "A" ? total + 1 : total;
+  }, 0);
+
+  console.log("Number of A grade students:", count);
+</script><hr>
+
+<h1>Task 9</h1>
+<h2>Implement a search function to find objects dynamically</h2>
+
+<h2>Search Employees</h2>
+<input type="text" id="searchInput" placeholder="Search by name..." onkeyup="searchEmployee()">
+
+<div id="result"></div>
+
+<script>
+  const Employees = [
+    { name: "Raja", position: "Developer" },
+    { name: "Priya", position: "Designer" },
+    { name: "Aran", position: "Tester" },
+    { name: "Chitra", position: "Manager" }
+  ];
+
+  function searchEmployee() {
+    const searchValue = document.getElementById("searchInput").value.toLowerCase();
+    const resultDiv = document.getElementById("result");
+    resultDiv.innerHTML = "";
+
+    const filtered = employees.filter(emp =>
+      emp.name.toLowerCase().includes(searchValue)
+    );
+
+    filtered.forEach(emp => {
+      const div = document.createElement("div");
+      div.className = "card";
+      div.innerHTML = `<strong>${emp.name}</strong><br>${emp.position}`;
+      resultDiv.appendChild(div);
+    });
+  }
+</script><hr>
+
+<h1>Task 10</h1>
+<h2>Group objects based on a property value</h2>
+<script>
+  const emPloyee = [
+    { name: "Ragu", department: "IT" },
+    { name: "Renu", department: "HR" },
+    { name: "Ajith", department: "IT" },
+    { name: "Sneha", department: "Finance" },
+    { name: "Abi", department: "HR" }
+  ];
+
+  // Group by department
+  const groupedemPloyee = emPloyee.reduce((group, emPloyee) => {
+    const dept = emPloyee.department;
+
+    if (!group[dept]) {
+      group[dept] = [];
+    }
+
+    group[dept].push(emPloyee);
+    return group;
+  }, {});
+
+      console.log(groupedemPloyee);
+
+</script><hr>
+
+<h1>Task 11</h1>
+<h2>Remove a specific object from an array by property</h2>
+<script>
+  const empLoyees = [
+    { id: 1, name: "Rekha", position: "Developer" },
+    { id: 2, name: "Supriya", position: "Designer" },
+    { id: 3, name: "Raju", position: "Tester" }
+  ];
+
+  // Remove employee with id = 2
+  const updatedEmpLoyees = empLoyees.filter(emp => emp.id !== 2);
+
+  console.log(updatedEmpLoyees);
+</script><hr>
+
+<h1>Task 12</h1>
+<h2>Add new objects dynamically to an array</h2>
+<script>
+  const emplOyees = [
+    { id: 1, name: "Ragu", position: "Developer" },
+    { id: 2, name: "Priya", position: "Designer" }
+  ];
+
+  // New object to add
+  const newEmplOyee = {
+    id: 3,
+    name: "Ajith",
+    position: "Tester"
+  };
+
+  // Add object to array
+  employees.push(newEmplOyee);
+
+  console.log(emplOyees);
+</script><hr>
+
+<h1>Task 13</h1>
+<h2>Merge two arrays of objects</h2>
+<script>
+  const employeEs1 = [
+    { id: 1, name: "Rahul", position: "Developer" },
+    { id: 2, name: "Priya", position: "Designer" }
+  ];
+
+  const employeEs2 = [
+    { id: 3, name: "Amit", position: "Tester" },
+    { id: 4, name: "Sneha", position: "Manager" }
+  ];
+
+  // Merge arrays
+  const mergedEmployeEs = [...employeEs1, ...employeEs2];
+
+  console.log(mergedEmployeEs);
+</script><hr>
+
+<h1>Task 14</h1>
+<h2>Clone an array of objects without affecting the original</h2>
+<script>
+  const EMployees= [
+    { id: 1, name: "Rahul", role: "Developer" },
+    { id: 2, name: "Priya", role: "Designer" }
+  ];
+
+  // Clone array and objects
+  const clonedEMployees = employees.map(emp => ({ ...emp }));
+
+  // Modify clone
+  clonedEMployees[0].role = "Senior Developer";
+
+  console.log("Original:", EMployees);
+  console.log("Cloned:", clonedEMployees);
+</script><hr>
+
+<h1>Task 15</h1>
+<h2>Create a function to calculate the total stock in an inventory</h2>
+<script>
+  const inventory = [
+    { product: "Laptop", stock: 10 },
+    { product: "Mobile", stock: 25 },
+    { product: "Headphones", stock: 15 },
+    { product: "Keyboard", stock: 20 }
+  ];
+
+  function calculateTotalStock(items) {
+    return items.reduce((total, item) => total + item.stock, 0);
+  }
+
+  const totalStock = calculateTotalStock(inventory);
+  console.log("Total Stock:", totalStock);
+</script>
+
+
+    
+</body>
+</html>
